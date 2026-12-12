@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use SerusRex\NumberToWords\CurrencyPosition;
 use SerusRex\NumberToWords\CurrencyWords;
 use SerusRex\NumberToWords\DecimalStyle;
 
@@ -11,4 +12,7 @@ return [
 
     /** DecimalStyle::Fraction, Words, or None. */
     'decimal_style' => DecimalStyle::Fraction,
+
+    /** CurrencyPosition::AfterNumber or End. */
+    'currency_position' => CurrencyPosition::AfterNumber,
 ];

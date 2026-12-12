@@ -48,6 +48,7 @@ NumberToWords::convert(-5, $options)->words;
 |---|---|---|
 | `currency` | `null` | `CurrencyWords`: singular/plural + an optional subunit. Omit for a plain number, no "Only". |
 | `decimalStyle` | `DecimalStyle::Fraction` | `Fraction` \| `Words` \| `None` |
+| `currencyPosition` | `CurrencyPosition::AfterNumber` | `AfterNumber`: "Four Pesos and 50/100 Only". `End`: "Four and 50/100 Pesos Only". Forced to `AfterNumber` when `decimalStyle` is `Words` (the subunit already names the currency); with `None` both give the same output. |
 | `suffix` | `null` (= `'Only'` when `currency` is set, else none) | Pass `''` to drop it even with a currency. |
 | `negativeWord` | `'Negative'` | |
 | `zeroWord` | `'Zero'` | |

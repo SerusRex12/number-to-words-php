@@ -23,12 +23,16 @@ final class NumberToWords
         $integerWords = $integer === '0' ? $options->zeroWord : Words::toTitleCase(Words::integerToWords($integer));
         $suffix = $options->suffix ?? ($options->currency !== null ? 'Only' : '');
 
+        // Words already names the subunit, so the currency can only go after the integer.
+        $currencyAfterNumber = $options->currency !== null
+            && ($options->currencyPosition === CurrencyPosition::AfterNumber || $options->decimalStyle === DecimalStyle::Words);
+
         $parts = [];
         if ($negative) {
             $parts[] = $options->negativeWord;
         }
         $parts[] = $integerWords;
-        if ($options->currency !== null) {
+        if ($currencyAfterNumber) {
             $parts[] = self::pluralize($integer, $options->currency, false);
         }
 
@@ -43,6 +47,9 @@ final class NumberToWords
                     $parts[] = self::pluralize((string) $fractionNum, $options->currency, true);
                 }
             }
+        }
+        if ($options->currency !== null && !$currencyAfterNumber) {
+            $parts[] = self::pluralize($integer, $options->currency, false);
         }
         if ($suffix !== '') {
             $parts[] = $suffix;

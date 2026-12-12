@@ -22,6 +22,7 @@ final class NumberToWordsServiceProvider extends ServiceProvider
             return new NumberToWordsOptions(
                 currency: $config['currency'] ?? null,
                 decimalStyle: $config['decimal_style'] ?? \SerusRex\NumberToWords\DecimalStyle::Fraction,
+                currencyPosition: $config['currency_position'] ?? \SerusRex\NumberToWords\CurrencyPosition::AfterNumber,
             );
         });
     }

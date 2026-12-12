@@ -6,6 +6,7 @@ namespace SerusRex\NumberToWords\Tests;
 
 use PHPUnit\Framework\TestCase;
 use SerusRex\NumberToWords\AmountOutOfRangeException;
+use SerusRex\NumberToWords\CurrencyPosition;
 use SerusRex\NumberToWords\CurrencyWords;
 use SerusRex\NumberToWords\DecimalStyle;
 use SerusRex\NumberToWords\InvalidAmountException;
@@ -139,5 +140,34 @@ final class NumberToWordsTest extends TestCase
 
         $customSuffix = new NumberToWordsOptions(currency: CurrencyWords::php(), suffix: 'Even');
         $this->assertSame('Five Pesos Even', NumberToWords::convert(5, $customSuffix)->words);
+    }
+
+    public function testCurrencyPositionEndPutsTheCurrencyAfterTheFraction(): void
+    {
+        $options = new NumberToWordsOptions(currency: CurrencyWords::php(), currencyPosition: CurrencyPosition::End);
+        $this->assertSame(
+            'One Thousand Two Hundred Thirty Four and 50/100 Pesos Only',
+            NumberToWords::convert('1234.50', $options)->words,
+        );
+        $this->assertSame('One Thousand Pesos Only', NumberToWords::convert(1000, $options)->words);
+        $this->assertSame('One and 05/100 Peso Only', NumberToWords::convert('1.05', $options)->words);
+    }
+
+    public function testCurrencyPositionEndStaysAfterTheNumberWithDecimalStyleWords(): void
+    {
+        $options = new NumberToWordsOptions(
+            currency: CurrencyWords::usd(),
+            decimalStyle: DecimalStyle::Words,
+            currencyPosition: CurrencyPosition::End,
+        );
+        $this->assertSame('Two Dollars and Fifty Cents Only', NumberToWords::convert('2.50', $options)->words);
+    }
+
+    public function testCurrencyPositionGivesTheSameOutputInBothPositionsWithDecimalStyleNone(): void
+    {
+        $afterNumber = new NumberToWordsOptions(currency: CurrencyWords::php(), decimalStyle: DecimalStyle::None, currencyPosition: CurrencyPosition::AfterNumber);
+        $end = new NumberToWordsOptions(currency: CurrencyWords::php(), decimalStyle: DecimalStyle::None, currencyPosition: CurrencyPosition::End);
+        $this->assertSame(NumberToWords::convert('100.99', $afterNumber)->words, NumberToWords::convert('100.99', $end)->words);
+        $this->assertSame('One Hundred Pesos Only', NumberToWords::convert('100.99', $afterNumber)->words);
     }
 }
