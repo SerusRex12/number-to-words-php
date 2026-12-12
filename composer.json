@@ -1,0 +1,47 @@
+{
+    "name": "serusrex/number-to-words",
+    "description": "Spells out numbers and currency amounts in English words, with configurable currency, decimal style (words, fraction, or none), negatives, and no practical size limit. Optional Laravel service provider and number_to_words() helper.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "SerusRex12"
+        }
+    ],
+    "keywords": ["number-to-words", "amount-to-words", "currency", "words", "payroll", "invoice", "check", "laravel"],
+    "support": {
+        "source": "https://github.com/SerusRex12/number-to-words-php"
+    },
+    "require": {
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0"
+    },
+    "suggest": {
+        "illuminate/support": "To use the optional Laravel service provider and number_to_words() helper."
+    },
+    "autoload": {
+        "psr-4": {
+            "SerusRex\\NumberToWords\\": "src/"
+        },
+        "files": [
+            "src/Laravel/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SerusRex\\NumberToWords\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SerusRex\\NumberToWords\\Laravel\\NumberToWordsServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
